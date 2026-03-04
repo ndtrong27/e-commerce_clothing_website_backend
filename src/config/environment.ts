@@ -42,5 +42,12 @@ export const config = {
         level: optional('LOG_LEVEL', isProduction ? 'info' : 'debug'),
     },
 
+    auth: {
+        jwtSecret: required('JWT_SECRET'),
+        jwtExpiresIn: optional('JWT_EXPIRES_IN', '1h'),
+        refreshTokenSecret: required('REFRESH_TOKEN_SECRET'),
+        refreshTokenExpiresIn: optional('REFRESH_TOKEN_EXPIRES_IN', '7d'),
+    },
+
     // Add other sections as needed (e.g., Auth, Redis, Stripe)
 };
