@@ -115,6 +115,7 @@ describe('Auth Controller', () => {
             expect(res.body.access_token).toBe('mock_access_token');
             expect(res.body.user.roles).toContain('customer');
             expect(res.headers['set-cookie'][0]).toContain('refresh_token=mock_refresh_token');
+            expect(mockSupabase.from).toHaveBeenCalledWith('refresh_tokens');
         });
 
         it('should return 401 on invalid credentials', async () => {

@@ -6,6 +6,7 @@ import productRoutes from './routes/productRoutes';
 import orderRoutes from './routes/orderRoutes';
 import cartRoutes from './routes/cartRoutes';
 import authRoutes from './routes/authRoutes';
+import adminRoutes from './routes/adminRoutes';
 import logger from './config/logger';
 import { config } from './config/environment';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
@@ -34,6 +35,7 @@ app.use((req, res, next) => {
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/admin', adminRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', authenticate, orderRoutes);
 app.use('/api/cart', authenticate, cartRoutes);
